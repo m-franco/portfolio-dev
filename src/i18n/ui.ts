@@ -97,7 +97,7 @@ export const ui = {
                 description:
                     "A platform that brings together the history of Uruguay's carnival troupes and the people who performed in them: performance videos, technical credits, lyrics, results, awards and individual careers. It covers the main adult competition, the youth contest for murga (Uruguay's satirical choral theatre) and the children's and teenagers' carnival. The public website is built with Next.js, the API with NestJS and MariaDB, and an internal Angular back office is used to load and manage the data.",
                 link: "https://actuacioncompleta.com/",
-                image: "/projects/actuacioncompleta.png",
+                image: "/projects/actuacioncompleta.jpg",
                 tags: ["NEXT", "NEST", "ANGULAR", "TYPESCRIPT", "TAILWIND"],
             },
             {
@@ -201,7 +201,7 @@ export const ui = {
                 description:
                     "Plataforma que reúne la historia de los conjuntos del carnaval uruguayo y de las personas que los integraron: videos de las actuaciones, fichas técnicas, letras, resultados, menciones y trayectorias. Cubre Carnaval Mayor, Murga Joven y Carnaval de las Promesas. La web pública está hecha con Next.js, la API con NestJS y MariaDB, y hay un panel interno en Angular para cargar y administrar los datos.",
                 link: "https://actuacioncompleta.com/",
-                image: "/projects/actuacioncompleta.png",
+                image: "/projects/actuacioncompleta.jpg",
                 tags: ["NEXT", "NEST", "ANGULAR", "TYPESCRIPT", "TAILWIND"],
             },
             {
