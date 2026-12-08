@@ -93,12 +93,21 @@ export const ui = {
         },
         projects: [
             {
+                title: "Actuación Completa - Uruguayan carnival archive",
+                description:
+                    "A platform that brings together the history of Uruguay's carnival troupes and the people who performed in them: performance videos, technical credits, lyrics, results, awards and individual careers. It covers the main adult competition, the youth contest for murga (Uruguay's satirical choral theatre) and the children's and teenagers' carnival. The public website is built with Next.js, the API with NestJS and MariaDB, and an internal Angular back office is used to load and manage the data.",
+                link: "https://actuacioncompleta.com/",
+                image: "/projects/actuacioncompleta.png",
+                tags: ["NEXT", "NEST", "ANGULAR", "TYPESCRIPT", "TAILWIND"],
+            },
+            {
                 title: "myFixtu.re - Soccer fixtures in your calendar",
                 description:
                     "Created with Astro and Tailwind CSS, this project allows users to download and subscribe to soccer fixtures, making it easy to follow matches from their calendar.",
                 link: "https://myfixtu.re/",
                 github: "https://github.com/m-franco/calendars",
                 image: "/projects/myfixture.jpg",
+                tags: ["ASTRO", "TAILWIND"],
             },
         ],
         about: [
@@ -188,12 +197,21 @@ export const ui = {
         },
         projects: [
             {
+                title: "Actuación Completa - Archivo del carnaval uruguayo",
+                description:
+                    "Plataforma que reúne la historia de los conjuntos del carnaval uruguayo y de las personas que los integraron: videos de las actuaciones, fichas técnicas, letras, resultados, menciones y trayectorias. Cubre Carnaval Mayor, Murga Joven y Carnaval de las Promesas. La web pública está hecha con Next.js, la API con NestJS y MariaDB, y hay un panel interno en Angular para cargar y administrar los datos.",
+                link: "https://actuacioncompleta.com/",
+                image: "/projects/actuacioncompleta.png",
+                tags: ["NEXT", "NEST", "ANGULAR", "TYPESCRIPT", "TAILWIND"],
+            },
+            {
                 title: "myFixtu.re - Fixture de fútbol en tu calendario",
                 description:
                     "Creado con Astro y Tailwind CSS, este proyecto permite descargar y suscribirse a fixtures de fútbol para seguir partidos desde el calendario.",
                 link: "https://myfixtu.re/es/",
                 github: "https://github.com/m-franco/calendars",
                 image: "/projects/myfixture.jpg",
+                tags: ["ASTRO", "TAILWIND"],
             },
         ],
         about: [
