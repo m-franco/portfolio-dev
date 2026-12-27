@@ -2,17 +2,23 @@
 import '@fontsource-variable/onest';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import type { Lang } from '@/i18n/ui';
+import { homeUrl, LANGS, type Lang } from '@/i18n/ui';
 
 interface Props {
 	title: string;
     description: string;
     lang?: Lang;
+    /** Dirección de la página en cada idioma; sin esto, es la de inicio. */
+    paths?: Record<Lang, string>;
+    /** Dirección de una página que existe en un solo idioma. */
+    path?: string;
+    noindex?: boolean;
 }
 
-const { description, title, lang = "en" } = Astro.props;
+const { description, title, lang = "en", path, noindex } = Astro.props;
+const paths = Astro.props.paths ?? { en: homeUrl("en"), es: homeUrl("es") };
 const siteUrl = "https://matiasfranco.dev";
-const canonicalPath = lang === "es" ? "/es/" : "/";
+const canonicalPath = path ?? paths[lang];
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
 const previewImage = `${siteUrl}/og-image.png`;
 const siteName = lang === "es" ? "Matías Franco" : "Matias Franco";
@@ -27,9 +33,9 @@ const locale = lang === "es" ? "es_UY" : "en_US";
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="canonical" href={canonicalUrl} />
-		<link rel="alternate" hreflang="en" href={`${siteUrl}/`} />
-		<link rel="alternate" hreflang="es" href={`${siteUrl}/es/`} />
-		<link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+		{noindex && <meta name="robots" content="noindex" />}
+		{!path && LANGS.map((item) => <link rel="alternate" hreflang={item} href={`${siteUrl}${paths[item]}`} />)}
+		{!path && <link rel="alternate" hreflang="x-default" href={`${siteUrl}${paths.en}`} />}
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#050505" />
 		<meta property="og:type" content="website" />
@@ -52,7 +58,7 @@ const locale = lang === "es" ? "es_UY" : "en_US";
         <div class="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 
             bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]">
         </div>
-        <Header lang={lang} />
+        <Header lang={lang} paths={paths} />
 		<slot />
         <Footer lang={lang} />
 	</body>

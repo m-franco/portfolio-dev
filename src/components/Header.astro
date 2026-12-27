@@ -3,10 +3,12 @@ import { LANG_FLAGS, LANG_NAMES, LANGS, hashUrl, homeUrl, ui, type Lang } from '
 
 interface Props {
     lang?: Lang;
+    paths?: Record<Lang, string>;
 }
 
 const lang = Astro.props.lang ?? "en";
 const copy = ui[lang].nav;
+const { paths } = Astro.props;
 ---
 
 <header
@@ -73,7 +75,7 @@ const copy = ui[lang].nav;
             {LANGS.map((item) => (
                 <li>
                     <a
-                        href={homeUrl(item)}
+                        href={paths?.[item] ?? homeUrl(item)}
                         hreflang={item}
                         class={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-white transition hover:bg-white/10 ${item === lang ? "font-semibold text-cyan-100" : ""}`}
                     >

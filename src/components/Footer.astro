@@ -1,4 +1,5 @@
 ---
+import { COMPANY_NAME, COMPANY_PATHS } from '@/i18n/company';
 import { hashUrl, homeUrl, ui, type Lang } from '@/i18n/ui';
 
 interface Props {
@@ -16,6 +17,9 @@ const displayName = lang === "es" ? "Matías Franco" : "Matias Franco";
         <a href={homeUrl(lang)} class="hover:underline">{displayName}</a>. {copy.rights}
     </span>
     <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-white/90 sm:mt-0">
+        <li>
+            <a href={COMPANY_PATHS[lang]} class="hover:underline me-4 md:me-6">{COMPANY_NAME}</a>
+        </li>
         <li>
             <a href={hashUrl(lang, "about-me")} class="hover:underline me-4 md:me-6">{copy.about}</a>
         </li>

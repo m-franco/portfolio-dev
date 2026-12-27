@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionContainer from './SectionContainer.astro';
+import SocialIcon from '../icons/SocialIcon.astro';
+import MailIcon from '../icons/Mail.astro';
+import CodeIcon from '../icons/Code.astro';
+import BriefcaseIcon from '../icons/Briefcase.astro';
+import { COMPANY_NAME, COMPANY_PATHS, CONTACT_EMAIL, company } from '@/i18n/company';
+import { homeUrl, type Lang } from '@/i18n/ui';
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = company[lang];
+const displayName = lang === "es" ? "Matías Franco" : "Matias Franco";
+---
+
+<Layout title={copy.meta.title} description={copy.meta.description} lang={lang} paths={COMPANY_PATHS}>
+    <main class="px-4">
+        <SectionContainer class="pt-32 md:pt-44">
+            <h1 class="text-white text-3xl md:text-4xl lg:text-5xl font-bold pb-6">{COMPANY_NAME}</h1>
+            <p class="text-xl lg:text-2xl opacity-80 text-pretty max-w-[700px]">{copy.intro}</p>
+            <div class="flex mt-8">
+                <SocialIcon href={`mailto:${CONTACT_EMAIL}`}>
+                    <MailIcon class="size-4 md:size-6"/>
+                    {CONTACT_EMAIL}
+                </SocialIcon>
+            </div>
+        </SectionContainer>
+
+        <SectionContainer id="products">
+            <h2 class="text-3xl font-semibold mb-8 flex gap-x-3 items-center">
+                <CodeIcon class="size-7"/>
+                {copy.products}
+            </h2>
+            <div class="flex flex-col gap-y-16">
+                {copy.list.map(({ title, status, description, image, imageAlt, links }) => (
+                    <article>
+                        <h3 class="text-2xl font-semibold text-cyan-200">{title}</h3>
+                        <p class="text-sm text-yellow-200/90 mb-3">{status}</p>
+                        <p class="text-lg mb-4 text-pretty">{description}</p>
+                        {links.length > 0 && (
+                            <ul class="flex flex-wrap gap-x-6 gap-y-2 mb-5">
+                                {links.map(({ label, href }) => (
+                                    <li><a href={href} class="underline underline-offset-4 decoration-white/40 hover:decoration-white">{label}</a></li>
+                                ))}
+                            </ul>
+                        )}
+                        <img class="rounded shadow-2xl shadow-white/20" src={image} alt={imageAlt} loading="lazy" />
+                    </article>
+                ))}
+            </div>
+        </SectionContainer>
+
+        <SectionContainer id="details">
+            <h2 class="text-3xl font-semibold mb-6 flex gap-x-3 items-center">
+                <BriefcaseIcon class="size-7"/>
+                {copy.details}
+            </h2>
+            <dl class="grid gap-x-8 gap-y-1 text-lg sm:grid-cols-[max-content_1fr] sm:gap-y-3 [&>dt]:text-cyan-200/80 [&>dd]:mb-3 sm:[&>dd]:mb-0">
+                <dt>{copy.legalName}</dt><dd>{COMPANY_NAME}</dd>
+                <dt>{copy.location}</dt><dd>Montevideo, Uruguay</dd>
+                <dt>{copy.email}</dt><dd><a class="hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
+                <dt>{copy.lead}</dt><dd><a class="underline underline-offset-4 decoration-white/40 hover:decoration-white" href={homeUrl(lang)}>{displayName}</a></dd>
+            </dl>
+        </SectionContainer>
+    </main>
+</Layout>
