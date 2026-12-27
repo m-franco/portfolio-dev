@@ -1,6 +1,6 @@
 import type { Lang } from "./ui";
 
-export const COMPANY_NAME = "Matias Franco SAS";
+export const COMPANY_NAME = "Matias Franco S.A.S.";
 export const CONTACT_EMAIL = "contact@matiasfranco.dev";
 export const COMPANY_PATHS: Record<Lang, string> = { en: "/company/", es: "/es/company/" };
 
