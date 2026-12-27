@@ -13,9 +13,11 @@ interface Props {
     /** Dirección de una página que existe en un solo idioma. */
     path?: string;
     noindex?: boolean;
+    /** Idioma del contenido, si no es uno de los del sitio. */
+    contentLang?: string;
 }
 
-const { description, title, lang = "en", path, noindex } = Astro.props;
+const { description, title, lang = "en", path, noindex, contentLang = lang } = Astro.props;
 const paths = Astro.props.paths ?? { en: homeUrl("en"), es: homeUrl("es") };
 const siteUrl = "https://matiasfranco.dev";
 const canonicalPath = path ?? paths[lang];
@@ -26,7 +28,7 @@ const locale = lang === "es" ? "es_UY" : "en_US";
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={contentLang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
@@ -53,6 +55,7 @@ const locale = lang === "es" ? "es_UY" : "en_US";
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={previewImage} />
 		<title>{title}</title>
+		<slot name="head" />
 	</head>
 	<body>
         <div class="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 

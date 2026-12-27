@@ -3,6 +3,8 @@
 layout: "@/layouts/LegalLayout.astro"
 title: "Política de privacidad de Encastrio"
 description: "Qué datos usa Encastrio, para qué y qué podés decidir."
+lang: "es"
+versions: [{"lang":"es","label":"Español","path":"/encastrio/privacidad/"},{"lang":"pt","label":"Português","path":"/encastrio/privacidade/"},{"lang":"en","label":"English","path":"/encastrio/privacy/"}]
 path: "/encastrio/privacidad/"
 draft: false
 ---

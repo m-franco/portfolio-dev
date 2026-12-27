@@ -3,6 +3,8 @@
 layout: "@/layouts/LegalLayout.astro"
 title: "Borrar tu cuenta de Encastrio"
 description: "Cómo borrar tu cuenta de Encastrio y los datos guardados en ella."
+lang: "es"
+versions: []
 path: "/encastrio/borrar-cuenta/"
 draft: false
 ---

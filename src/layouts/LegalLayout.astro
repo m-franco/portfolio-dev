@@ -3,12 +3,36 @@ import Layout from './Layout.astro';
 import SectionContainer from '../components/SectionContainer.astro';
 
 // Páginas legales de los productos, escritas en Markdown.
-const { title, description, path, draft } = Astro.props.frontmatter;
+interface Props {
+    frontmatter: {
+        title: string;
+        description: string;
+        path: string;
+        draft: boolean;
+        lang: string;
+        /** La misma página en cada idioma. */
+        versions: { lang: string; label: string; path: string }[];
+    };
+}
+
+const { title, description, path, draft, lang, versions } = Astro.props.frontmatter;
+const menuLang = lang === "es" ? "es" : "en";
+const siteUrl = "https://matiasfranco.dev";
 ---
 
-<Layout title={title} description={description} lang="es" path={path} noindex={draft}>
+<Layout title={title} description={description} lang={menuLang} contentLang={lang} path={path} noindex={draft}>
+    {versions.map((version) => <link slot="head" rel="alternate" hreflang={version.lang} href={`${siteUrl}${version.path}`} />)}
     <main class="px-4">
-        <SectionContainer class="pt-28 md:pt-36 legal"><slot /></SectionContainer>
+        <SectionContainer class="pt-28 md:pt-36 legal">
+            {versions.length > 0 && (
+                <p>
+                    {versions.map((version, i) => (
+                        <>{i > 0 && " · "}{version.lang === lang ? version.label : <a href={version.path} lang={version.lang} hreflang={version.lang}>{version.label}</a>}</>
+                    ))}
+                </p>
+            )}
+            <slot />
+        </SectionContainer>
     </main>
 </Layout>
 <style is:global>
